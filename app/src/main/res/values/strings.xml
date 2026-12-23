@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Mahadev jyotish kender</string>
+    <string name="treatise_title">भारतीय ज्योतिष में योग एवं ग्रह फलादेश</string>
+    <string name="treatise_subtitle">एक विस्तृत शास्त्रीय विवेचन</string>
+    <string name="nav_study">मुख्य</string>
+    <string name="nav_research">शोध</string>
+    <string name="nav_yogas">योग</string>
+    <string name="nav_grahas">ग्रह</string>
+    <string name="nav_chart">कुंडली</string>
+    <string name="action_start_reading">अध्ययन प्रारंभ करें</string>
+    <string name="action_continue_reading">अध्ययन जारी रखें</string>
+    <string name="action_search">अध्याय, योग या ग्रह खोजें</string>
+    <string name="action_back">वापस जाएँ</string>
+    <string name="action_bookmark">बुकमार्क करें</string>
+    <string name="action_remove_bookmark">बुकमार्क हटाएँ</string>
+    <string name="action_text_settings">पाठ सेटिंग्स</string>
+    <string name="action_mark_complete">अध्याय पूर्ण चिह्नित करें</string>
+    <string name="action_marked_complete">पूर्ण</string>
+    <string name="action_prev_chapter">पिछला अध्याय</string>
+    <string name="action_next_chapter">अगला अध्याय</string>
+    <string name="filter_all">सभी</string>
+    <string name="filter_shubh">शुभ योग</string>
+    <string name="filter_ashubh">चुनौतीपूर्ण</string>
+    <string name="filter_mishrit">मिश्रित</string>
+    <string name="filter_bookmarked">सहेजे गए</string>
+    <string name="reader_theme_ivory">भोजपत्र</string>
+    <string name="reader_theme_system">सामान्य</string>
+    <string name="reader_theme_night">रात्रि</string>
+    <string name="empty_search_title">कोई परिणाम नहीं मिला</string>
+    <string name="empty_search_subtitle">कृपया अन्य शब्द लिखकर पुनः खोजें</string>
+    <string name="empty_bookmarks_title">अभी कोई सहेजा गया अध्याय नहीं है</string>
+    <string name="empty_bookmarks_subtitle">किसी भी अध्याय को बाद में पढ़ने के लिए बुकमार्क करें</string>
+</resources>

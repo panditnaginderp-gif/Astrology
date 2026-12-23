@@ -1,0 +1,6 @@
+{
+  "name": "Mahadev jyotish kender",
+  "description": "Mahadev jyotish kender — Astrologer Pandit Naginder Sharma (7529051071). Vedic Kundli Maker, Gochar Transit, Vimshottari Dasha, Manglik Analysis, Remedies & Classical Treatise.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

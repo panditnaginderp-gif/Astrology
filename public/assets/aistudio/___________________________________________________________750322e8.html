@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="nocturne">
+  <title>भारतीय ज्योतिष में योग एवं ग्रह फलादेश — एक विस्तृत शास्त्रीय विवेचन</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..700;1,400..600&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight steps (Nocturne) */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Fonts (Devanagari first for non-Latin script integrity) */
+      --font-headline: 'Noto Serif Devanagari', 'EB Garamond', serif;
+      --font-body: 'Noto Sans Devanagari', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'JetBrains Mono', 'Noto Sans Devanagari', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 9999px;
+
+      /* Style effects & derived surface tints */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.05);
+      --brass-glow: radial-gradient(circle at 88% 12%, rgba(223, 170, 91, 0.08), transparent 45%);
+      --heading-tracking: 0;
+      --label-tracking: 0;
+      --sky-tint: color-mix(in srgb, var(--tertiary) 12%, transparent);
+      --sky-border: color-mix(in srgb, var(--tertiary) 35%, transparent);
+      --brass-tint: color-mix(in srgb, var(--primary) 14%, transparent);
+      --brass-border: color-mix(in srgb, var(--primary) 38%, transparent);
+      --mint-tint: color-mix(in srgb, var(--data-3) 12%, transparent);
+      --mint-border: color-mix(in srgb, var(--data-3) 35%, transparent);
+      --coral-tint: color-mix(in srgb, var(--data-4) 12%, transparent);
+      --coral-border: color-mix(in srgb, var(--data-4) 35%, transparent);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.6rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.2rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.85rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout */
+    .page-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+    }
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Hero Header */
+    .hero-header {
+      background-color: var(--background);
+      background-image: var(--brass-glow);
+      border-bottom: var(--hairline);
+      padding: var(--space-2xl) var(--space-lg) var(--space-xl);
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .deck-brass {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin: 0 0 var(--space-sm) 0;
+      display: inline-block;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--brass-tint);
+      border: 1px solid var(--brass-border);
+      border-radius: var(--rounded);
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 var(--space-md) 0;
+      max-width: 24ch;
+    }
+    .display-title .focal-accent {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      max-width: 62ch;
+      line-height: 1.62;
+      margin: 0 0 var(--space-xl) 0;
+    }
+    .hero-lede strong {
+      color: var(--on-surface);
+      font-weight: 600;
+    }
+
+    /* Quick navigation strip inside flow (scroll landmarks, not hidden tabs) */
+    .chapter-rail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--hairline);
+    }
+    .rail-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .rail-link:hover {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      border-color: var(--outline);
+    }
+
+    /* Headings & Prose */
+    .narrative-section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--hairline);
+    }
+    .narrative-section:last-of-type {
+      border-bottom: none;
+    }
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .coord-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 34ch;
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--primary);
+      margin: var(--space-md) 0 var(--space-xs) 0;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Nocturne Panels & Observation Wells */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .panel-low {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      box-shadow: var(--panel-highlight);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .observation-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      color: var(--on-surface);
+    }
+
+    /* Callout / Thesis Anchor */
+    .thesis-callout {
+      background: var(--primary-container);
+      border: 1px solid var(--brass-border);
+      border-left: 3px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      max-width: 68ch;
+    }
+    .thesis-callout-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--primary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .thesis-callout p {
+      margin: 0;
+      color: var(--on-primary-container);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      line-height: 1.3;
+    }
+    .badge-sky {
+      background: var(--sky-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sky-border);
+    }
+    .badge-brass {
+      background: var(--brass-tint);
+      color: var(--primary);
+      border: 1px solid var(--brass-border);
+    }
+    .badge-mint {
+      background: var(--mint-tint);
+      color: var(--data-3);
+      border: 1px solid var(--mint-border);
+    }
+    .badge-coral {
+      background: var(--coral-tint);
+      color: var(--data-4);
+      border: 1px solid var(--coral-border);
+    }
+
+    /* Adaptive Grids */
+    .triad-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Interactive Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--on-primary-container);
+      border-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .btn-secondary[aria-pressed="true"],
+    .planet-chip[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    /* Planet Chips & Mandala */
+    .planet-chip-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .planet-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      min-height: 52px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .planet-chip:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .planet-chip-name {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .planet-chip-nature {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* SVG Containers */
+    .svg-box {
+      width: 100%;
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .svg-box svg {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      display: block;
+    }
+
+    /* Kundali Interactive Elements */
+    .kundali-house-poly {
+      fill: var(--surface-container-low);
+      stroke: var(--outline);
+      stroke-width: 1.25;
+      cursor: pointer;
+      transition: fill var(--dur-short) var(--ease-out);
+    }
+    .kundali-house-poly:hover {
+      fill: var(--surface-container-high);
+    }
+    .kundali-house-poly.is-kendra {
+      fill: var(--surface-container);
+    }
+    .kundali-house-poly.is-active-yoga {
+      fill: var(--primary-container);
+      stroke: var(--primary);
+      stroke-width: 1.75;
+    }
+    .kundali-house-poly.is-selected {
+      stroke: var(--tertiary);
+      stroke-width: 2.25;
+    }
+    .kundali-house-num {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 11px;
+      pointer-events: none;
+    }
+    .kundali-planet-text {
+      fill: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 600;
+      pointer-events: none;
+    }
+    .kundali-planet-benefic { fill: var(--primary); }
+    .kundali-planet-sky { fill: var(--tertiary); }
+    .kundali-planet-malefic { fill: var(--data-4); }
+
+    /* Form Controls */
+    .control-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+    .field-select {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg) var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .field-select:hover {
+      border-color: var(--primary);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 600;
+      padding: var(--space-md);
+      border-bottom: var(--hairline-strong);
+      background: var(--surface-container-low);
+    }
+    td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Collapsible / Progressive Disclosure */
+    details.shastra-details {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.shastra-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--primary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    details.shastra-details summary::-webkit-details-marker {
+      display: none;
+    }
+    details.shastra-details[open] summary {
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+    }
+
+    /* Container Queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 480px) {
+      .dual-stat-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 479px) {
+      .dual-stat-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-sm);
+      }
+    }
+
+    /* Meter Bar for Phaladesh Simulator */
+    .meter-track {
+      height: 10px;
+      width: 100%;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 75%;
+      background: var(--primary);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Scroll reveal */
+    .reveal-item {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-pending {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    /* Footer */
+    .page-footer {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      border-top: var(--hairline);
+      color: var(--on-surface-variant);
+      font-size: 0.92rem;
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 640px) {
+      .hero-header { padding: var(--space-xl) var(--space-md) var(--space-lg); }
+      .page-grid { padding: var(--space-md); gap: var(--space-xl); }
+      .split-grid, .asymmetric-grid { grid-template-columns: minmax(0, 1fr); }
+      .planet-chip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .panel, .panel-low { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO HEADER -->
+  <header class="hero-header">
+    <div class="hero-inner">
+      <p class="deck-brass">शास्त्रीय ज्योतिष विमर्श · अध्याय १ से १०</p>
+      <h1 class="display-title">भारतीय ज्योतिष में <span class="focal-accent">योग एवं ग्रह फलादेश</span></h1>
+      <p class="hero-lede">
+        किसी जन्मकुंडली में केवल किसी योग का बन जाना ही उसके पूर्ण फल की गारंटी नहीं होता। <strong>योग एक संभावना है</strong>—उसका वास्तविक परिणाम निर्माण करने वाले ग्रहों के बल, उनकी शुभाशुभ प्रकृति, भावाधिपत्य, दृष्टि, युति, अवस्था तथा दशा-गोचर के समन्वित विचार से निर्धारित होता है।
+      </p>
+
+      <div class="triad-grid">
+        <div class="panel-low">
+          <span class="badge badge-mint">श्रेणी ०१ · शुभ योग</span>
+          <h2 class="subhead">सकारात्मक संभावनाएँ</h2>
+          <p class="prose-muted">गजकेसरी, धन योग, राज योग तथा पाँच पंचमहापुरुष योग (रुचक, भद्र, हंस, मालव्य, शश)।</p>
+        </div>
+        <div class="panel-low">
+          <span class="badge badge-coral">श्रेणी ०२ · चुनौतीपूर्ण योग</span>
+          <h2 class="subhead">सावधानी एवं परिप्रेक्ष्य</h2>
+          <p class="prose-muted">विष योग, केंद्राधिपति दोष, अरिष्ट योग तथा आधुनिक रूप से चर्चित कालसर्प योग का शास्त्रीय परीक्षण।</p>
+        </div>
+        <div class="panel-low">
+          <span class="badge badge-brass">श्रेणी ०३ · मिश्रित योग</span>
+          <h2 class="subhead">परिस्थिति-सापेक्ष परिणाम</h2>
+          <p class="prose-muted">विपरीत राज योग (हर्ष, सरल, विमल) और शकट योग—जिनके फल अन्य ग्रह-प्रभाव से बदलते हैं।</p>
+        </div>
+      </div>
+
+      <nav class="chapter-rail" aria-label="अध्याय अनुक्रमणिका">
+        <a class="rail-link" href="#sec-meaning">१. योग का अर्थ व नवग्रह</a>
+        <a class="rail-link" href="#sec-kundali">२. शुभ योग व कुंडली प्रयोगशाला</a>
+        <a class="rail-link" href="#sec-pancha">३. पंचमहापुरुष योग</a>
+        <a class="rail-link" href="#sec-ashubha">४. अशुभ व मिश्रित योग विवेक</a>
+        <a class="rail-link" href="#sec-strength">५. ग्रह बल, दशा व गोचर परीक्षक</a>
+        <a class="rail-link" href="#sec-case">६. धनु लग्न उदाहरण व उपाय</a>
+        <a class="rail-link" href="#sec-texts">७. शास्त्रीय ग्रंथ आधार</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- SECTION 1: YOGA DEFINITION & NAVAGRAHA EXPLORER -->
+    <section id="sec-meaning" class="narrative-section reveal-item">
+      <div class="section-header">
+        <p class="coord-label">प्रथम एवं द्वितीय अध्याय · आधारभूत सिद्धांत</p>
+        <h2 class="section-title">योग दो या अधिक तत्त्वों का विशेष संबंध है, जिसकी नींव नवग्रहों की स्वाभाविक प्रकृति पर टिकी है</h2>
+      </div>
+
+      <p class="prose">
+        वैदिक ज्योतिष में <strong>योग</strong> का सामान्य अर्थ है—दो या दो से अधिक तत्त्वों का ऐसा विशेष संबंध, जिससे किसी विशिष्ट प्रकार के फल की उत्पत्ति होती है। कुंडली में यह संबंध ग्रहों की <strong>युति</strong>, <strong>परस्पर दृष्टि</strong>, <strong>भाव स्थिति</strong>, <strong>राशि स्थिति</strong> और <strong>भावाधिपतियों के पारस्परिक संबंध</strong> से बनता है। किसी भी योग के शुभ या अशुभ फल का निर्णय करने से पहले संपूर्ण जन्मकुंडली और नवग्रहों के कारकत्व को समझना अनिवार्य है।
+      </p>
+
+      <div class="asymmetric-grid">
+        <div class="panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+            <span class="coord-label">नवग्रह मंडल · किसी ग्रह को चुनें</span>
+            <span class="badge badge-sky">स्वाभाविक प्रकृति एवं कारकत्व</span>
+          </div>
+
+          <div class="planet-chip-grid" role="group" aria-label="नवग्रह चयन">
+            <button type="button" class="planet-chip" id="btn-planet-surya" onclick="selectPlanet('surya')" aria-pressed="true">
+              <span class="planet-chip-name">सूर्य</span>
+              <span class="planet-chip-nature">स्वाभाविक पाप</span>
+            </button>
+            <button type="button" class="planet-chip" id="btn-planet-chandra" onclick="selectPlanet('chandra')" aria-pressed="false">
+              <span class="planet-chip-name">चंद्रमा</span>
+              <span class="planet-chip-nature">बलानुसार शुभ</span>
+            </button>
+            <button type="button" class="planet-chip" id="btn-planet-mangal" onclick="selectPlanet('mangal')" aria-pressed="false">
+              <span class="planet-chip-name">मंगल</span>
+              <span class="planet-chip-nature">स्वाभाविक पाप</span>
+            </button>
+            <button type="button" class="planet-chip" id="btn-planet-budha" onclick="selectPlanet('budha')" aria-pressed="false">
+              <span class="planet-chip-name">बुध</span>
+              <span class="planet-chip-nature">संगति-सापेक्ष शुभ</span>
+            </button>
+            <button type="button" class="planet-chip" id="btn-planet-guru" onclick="selectPlanet('guru')" aria-pressed="false">
+              <span class="planet-chip-name">गुरु</span>
+              <span class="planet-chip-nature">स्वाभाविक शुभ</span>
+            </button>
+            <button type="button" class="planet-chip" id="btn-planet-shukra" onclick="selectPlanet('shukra')" aria-pressed="false">
+              <span class="planet-chip-name">शुक्र</span>
+              <span class="planet-chip-nature">स्वाभाविक शुभ</span>
+            </button>
+            <button type="button" class="planet-chip" id="btn-planet-shani" onclick="selectPlanet('shani')" aria-pressed="false">
+              <span class="planet-chip-name">शनि</span>
+              <span class="planet-chip-nature">स्वाभाविक पाप</span>
+            </button>
+            <button type="button" class="planet-chip" id="btn-planet-rahu" onclick="selectPlanet('rahu')" aria-pressed="false">
+              <span class="planet-chip-name">राहु</span>
+              <span class="planet-chip-nature">छाया / पाप</span>
+            </button>
+            <button type="button" class="planet-chip" id="btn-planet-ketu" onclick="selectPlanet('ketu')" aria-pressed="false">
+              <span class="planet-chip-name">केतु</span>
+              <span class="planet-chip-nature">छाया / पाप</span>
+            </button>
+          </div>
+
+          <div class="observation-well" style="margin-top:var(--space-md);" id="planet-detail-box" aria-live="polite">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+              <strong id="pd-name" style="font-family:var(--font-headline); font-size:1.35rem; color:var(--primary);">सूर्य</strong>
+              <span id="pd-nature-badge" class="badge badge-coral">स्वाभाविक पाप ग्रह</span>
+            </div>
+            <p id="pd-karaka" style="margin:0 0 var(--space-sm) 0; font-family:var(--font-body); color:var(--on-surface);">
+              <strong>प्रमुख कारकत्व:</strong> आत्मा, आत्मविश्वास, नेतृत्व, पिता, प्रतिष्ठा और शासन।
+            </p>
+            <p id="pd-note" style="margin:0; font-family:var(--font-body); font-size:0.93rem; color:var(--on-surface-variant);">
+              प्रत्येक ग्रह अपनी प्रकृति, भावाधिपत्य और कुंडली में स्थिति के अनुसार भिन्न-भिन्न फल प्रदान करता है।
+            </p>
+          </div>
+        </div>
+
+        <div class="panel-low">
+          <span class="coord-label" style="display:block; margin-bottom:var(--space-sm);">नवग्रह आकाशीय विन्यास</span>
+          <div class="observation-well svg-box">
+            <svg viewBox="0 0 360 360" role="img" aria-label="नवग्रह आकाशीय मंडल आरेख">
+              <title>नवग्रह मंडल</title>
+              <!-- Orbital rings -->
+              <circle cx="180" cy="180" r="142" fill="none" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+              <circle cx="180" cy="180" r="96" fill="none" stroke="var(--outline)" stroke-width="1"/>
+              <circle cx="180" cy="180" r="44" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="1.25"/>
+              <text x="180" y="176" text-anchor="middle" fill="var(--primary)" font-family="var(--font-headline)" font-size="15" font-weight="600">लग्न</text>
+              <text x="180" y="194" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-body)" font-size="11">कुंडली केंद्र</text>
+
+              <!-- Spokes & Nodes -->
+              <g id="mandala-nodes"></g>
+            </svg>
+          </div>
+          <p class="prose-muted" style="margin-top:var(--space-sm); font-size:0.9rem;">
+            <strong>बुध व चंद्र की विशेषता:</strong> बुध की प्रकृति उसके साथ स्थित ग्रहों से प्रभावित होती है, जबकि चंद्रमा की शुभता उसके पक्ष (शुक्ल/कृष्ण) और बल के अनुसार बदलती है।
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: KUNDALI LAB & MAJOR SHUBHA YOGAS -->
+    <section id="sec-kundali" class="narrative-section reveal-item">
+      <div class="section-header">
+        <p class="coord-label">तृतीय एवं पंचम अध्याय · संवादात्मक १२-भाव कुंडली प्रयोगशाला</p>
+        <h2 class="section-title">केंद्र और त्रिकोण भावों की ज्यामिति से ही प्रमुख राजयोग, धन योग और गजकेसरी योग बनते हैं</h2>
+      </div>
+
+      <p class="prose">
+        कुंडली के भावों को समझने के लिए दो प्रमुख स्तंभ आवश्यक हैं: <strong>केंद्र भाव (१, ४, ७, १०)</strong> जो जीवन के मुख्य आधार स्तंभ हैं, तथा <strong>त्रिकोण भाव (१, ५, ९)</strong> जो भाग्य, विद्या और धर्म से जुड़े हैं (प्रथम भाव केंद्र और त्रिकोण दोनों है)। इसके विपरीत <strong>६, ८ और १२वें भाव</strong> को <em>त्रिक भाव</em> कहा जाता है। नीचे दी गई प्रयोगशाला में विभिन्न योगों की शास्त्रीय संरचना को १२-भाव चक्र में प्रत्यक्ष देखें।
+      </p>
+
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="coord-label">योग संरचना चयनकर्ता</span>
+            <h3 class="subhead" style="margin:var(--space-xs) 0 0 0;">कुंडली में योग का वास्तविक निर्माण देखें</h3>
+          </div>
+          <span class="badge badge-brass" id="kundali-category-badge">शुभ योग</span>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="योग उदाहरण चुनें" style="margin-bottom:var(--space-lg);">
+          <button type="button" class="btn btn-secondary" id="preset-gajakesari" onclick="loadKundaliPreset('gajakesari')" aria-pressed="true">गजकेसरी योग (धनु लग्न)</button>
+          <button type="button" class="btn btn-secondary" id="preset-rajyoga" onclick="loadKundaliPreset('rajyoga')" aria-pressed="false">धर्म-कर्माधिपति राजयोग</button>
+          <button type="button" class="btn btn-secondary" id="preset-dhana" onclick="loadKundaliPreset('dhana')" aria-pressed="false">धन योग (२-५-९-११ संबंध)</button>
+          <button type="button" class="btn btn-secondary" id="preset-hamsa" onclick="loadKundaliPreset('hamsa')" aria-pressed="false">हंस पंचमहापुरुष योग</button>
+          <button type="button" class="btn btn-secondary" id="preset-sakata" onclick="loadKundaliPreset('sakata')" aria-pressed="false">शकट योग (६-८ गुरु-चंद्र)</button>
+          <button type="button" class="btn btn-secondary" id="preset-vipareeta" onclick="loadKundaliPreset('vipareeta')" aria-pressed="false">विपरीत राजयोग (त्रिक)</button>
+          <button type="button" class="btn btn-secondary" id="preset-visha" onclick="loadKundaliPreset('visha')" aria-pressed="false">विष योग (चंद्र-शनि युति)</button>
+        </div>
+
+        <div class="split-grid">
+          <div class="observation-well">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:var(--space-sm);">
+              <span class="coord-label" id="kundali-lagna-label">धनु लग्न चक्र (उदाहरण)</span>
+              <span style="font-size:0.82rem; color:var(--on-surface-variant);">किसी भाव पर क्लिक कर विवरण देखें</span>
+            </div>
+            <div class="svg-box">
+              <svg id="kundali-svg" viewBox="0 0 400 400" role="img" aria-label="उत्तर भारतीय १२ भाव जन्मकुंडली चक्र">
+                <title>उत्तर भारतीय जन्मकुंडली चक्र</title>
+                <g id="kundali-houses-layer"></g>
+                <g id="kundali-lines-layer"></g>
+                <g id="kundali-labels-layer"></g>
+              </svg>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:var(--space-md); margin-top:var(--space-sm); font-size:0.82rem; color:var(--on-surface-variant);">
+              <span>■ स्वर्ण आभा: योग-सक्रिय भाव</span>
+              <span>■ गहरा स्लेट: केंद्र भाव (१, ४, ७, १०)</span>
+              <span>— पीली बिंदु-रेखा: परस्पर दृष्टि/संबंध</span>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-direction:column; gap:var(--space-md);">
+            <div class="panel-low" id="kundali-yoga-info" aria-live="polite">
+              <h4 id="ky-title" style="font-family:var(--font-headline); font-size:1.4rem; margin:0 0 var(--space-xs) 0; color:var(--primary);">गजकेसरी योग</h4>
+              <p id="ky-rule" style="margin:0 0 var(--space-sm) 0; font-weight:600; color:var(--on-surface);"></p>
+              <p id="ky-desc" style="margin:0 0 var(--space-sm) 0; color:var(--on-surface-variant); font-size:0.96rem;"></p>
+              <div class="thesis-callout" style="padding:var(--space-md);">
+                <p class="thesis-callout-label">शास्त्रीय सावधानी</p>
+                <p id="ky-caution" style="font-size:0.92rem;"></p>
+              </div>
+            </div>
+
+            <!-- Interactive Guru-Chandra Position Tester -->
+            <div class="panel-low">
+              <span class="coord-label">परस्पर संबंध परीक्षण (गुरु एवं चंद्र स्थिति)</span>
+              <p style="margin:var(--space-xs) 0 var(--space-md) 0; font-size:0.9rem; color:var(--on-surface-variant);">
+                चंद्रमा से गुरु की भाव-दूरी बदलकर स्वयं देखें कि कब <strong>गजकेसरी योग</strong> बनता है और कब <strong>शकट योग</strong>।
+              </p>
+              <div class="control-row">
+                <div class="field-group">
+                  <label class="field-label" for="sel-chandra-house">चंद्रमा का भाव (१–१२)</label>
+                  <select class="field-select" id="sel-chandra-house" onchange="evaluateGuruChandraRelation()">
+                    <option value="1">प्रथम भाव (१)</option>
+                    <option value="2">द्वितीय भाव (२)</option>
+                    <option value="3">तृतीय भाव (३)</option>
+                    <option value="4">चतुर्थ भाव (४)</option>
+                    <option value="5">पंचम भाव (५)</option>
+                    <option value="6">षष्ठ भाव (६)</option>
+                    <option value="7" selected>सप्तम भाव (७)</option>
+                    <option value="8">अष्टम भाव (८)</option>
+                    <option value="9">नवम भाव (९)</option>
+                    <option value="10">दशम भाव (१०)</option>
+                    <option value="11">एकादश भाव (११)</option>
+                    <option value="12">द्वादश भाव (१२)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="sel-guru-house">गुरु का भाव (१–१२)</label>
+                  <select class="field-select" id="sel-guru-house" onchange="evaluateGuruChandraRelation()">
+                    <option value="1" selected>प्रथम भाव (१)</option>
+                    <option value="2">द्वितीय भाव (२)</option>
+                    <option value="3">तृतीय भाव (३)</option>
+                    <option value="4">चतुर्थ भाव (४)</option>
+                    <option value="5">पंचम भाव (५)</option>
+                    <option value="6">षष्ठ भाव (६)</option>
+                    <option value="7">सप्तम भाव (७)</option>
+                    <option value="8">अष्टम भाव (८)</option>
+                    <option value="9">नवम भाव (९)</option>
+                    <option value="10">दशम भाव (१०)</option>
+                    <option value="11">एकादश भाव (११)</option>
+                    <option value="12">द्वादश भाव (१२)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="observation-well" id="gc-live-result" style="margin-top:var(--space-md);" aria-live="polite"></div>
+            </div>
+
+            <div class="panel-low" id="house-inspector" aria-live="polite">
+              <span class="coord-label">चयनित भाव विवरण</span>
+              <p id="hi-text" style="margin:var(--space-xs) 0 0 0; font-size:0.92rem; color:var(--on-surface-variant);">
+                चक्र में किसी भी भाव पर क्लिक करके उसकी श्रेणी (केंद्र, त्रिकोण, धन, लाभ या त्रिक) देखें।
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="triad-grid">
+        <div class="panel-low">
+          <span class="badge badge-mint">गजकेसरी योग</span>
+          <h3 class="subhead">गुरु व चंद्र का केंद्र संबंध</h3>
+          <p class="prose-muted">जब गुरु, चंद्रमा से १, ४, ७ या १०वें भाव में हो। गुरु ज्ञान व समृद्धि और चंद्रमा मन व लोकप्रियता का प्रतीक है, जिससे बुद्धिमत्ता व सामाजिक प्रतिष्ठा की संभावना बनती है।</p>
+        </div>
+        <div class="panel-low">
+          <span class="badge badge-mint">धन योग</span>
+          <h3 class="subhead">धन व त्रिकोण भावों का योग</h3>
+          <p class="prose-muted">द्वितीय (धन) व एकादश (लाभ) भाव मुख्य हैं; पंचम, नवम व दशम सहायक हैं। द्वितीयेश व एकादशेश या त्रिकोणेश का शुभ संबंध आर्थिक उन्नति के अवसर देता है।</p>
+        </div>
+        <div class="panel-low">
+          <span class="badge badge-mint">राज योग</span>
+          <h3 class="subhead">केंद्र व त्रिकोण स्वामियों की युति</h3>
+          <p class="prose-muted">केंद्र (१, ४, ७, १०) और त्रिकोण (१, ५, ९) के स्वामियों की युति, दृष्टि या राशि परिवर्तन—जैसे पंचमेश व दशमेश (धर्म-कर्माधिपति) संबंध—नेतृत्व व पद-प्रतिष्ठा का संकेत देता है।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: PANCHAMAHAPURUSHA YOGA -->
+    <section id="sec-pancha" class="narrative-section reveal-item">
+      <div class="section-header">
+        <p class="coord-label">तृतीय अध्याय (भाग ४) · पंचमहापुरुष योग</p>
+        <h2 class="section-title">मंगल, बुध, गुरु, शुक्र और शनि जब केंद्र भाव में स्वराशि या उच्च राशि में हों, तो पाँच महापुरुष योग बनते हैं</h2>
+      </div>
+
+      <p class="prose">
+        पंचमहापुरुष योगों के निर्माण में केवल पाँच तारा-ग्रहों (सूर्य, चंद्र, राहु और केतु को छोड़कर) की भूमिका होती है। शर्त यह है कि इनमें से कोई ग्रह <strong>केंद्र भाव (प्रथम, चतुर्थ, सप्तम या दशम)</strong> में अपनी <strong>उच्च राशि</strong> अथवा <strong>स्वराशि</strong> में स्थित हो। यह योग व्यक्ति के व्यक्तित्व और जीवन के विशिष्ट क्षेत्रों में प्रबल संभावनाओं का संकेत देता है।
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>योग का नाम</th>
+              <th>निर्माता ग्रह</th>
+              <th>आवश्यक राशियाँ (उच्च या स्वराशि)</th>
+              <th>भाव शर्त</th>
+              <th>संभावित जीवन क्षेत्र एवं विशेषता</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>१. रुचक योग</strong></td>
+              <td>मंगल</td>
+              <td>मेष, वृश्चिक (स्वराशि) अथवा मकर (उच्च)</td>
+              <td>केंद्र (१, ४, ७, १०)</td>
+              <td>साहस, पराक्रम, नेतृत्व, भूमि और प्रशासनिक क्षमता।</td>
+            </tr>
+            <tr>
+              <td><strong>२. भद्र योग</strong></td>
+              <td>बुध</td>
+              <td>मिथुन अथवा कन्या (स्वराशि/उच्च)</td>
+              <td>केंद्र (१, ४, ७, १०)</td>
+              <td>बुद्धि, वाणी, व्यापार, लेखन, गणना और संचार क्षमता।</td>
+            </tr>
+            <tr>
+              <td><strong>३. हंस योग</strong></td>
+              <td>गुरु</td>
+              <td>धनु, मीन (स्वराशि) अथवा कर्क (उच्च)</td>
+              <td>केंद्र (१, ४, ७, १०)</td>
+              <td>ज्ञान, धर्म, शिक्षा, सदाचार और आध्यात्मिक उन्नति।</td>
+            </tr>
+            <tr>
+              <td><strong>४. मालव्य योग</strong></td>
+              <td>शुक्र</td>
+              <td>वृषभ, तुला (स्वराशि) अथवा मीन (उच्च)</td>
+              <td>केंद्र (१, ४, ७, १०)</td>
+              <td>सौंदर्य, कला, वैभव, सुख-सुविधाएँ और दांपत्य जीवन।</td>
+            </tr>
+            <tr>
+              <td><strong>५. शश योग</strong></td>
+              <td>शनि</td>
+              <td>मकर, कुंभ (स्वराशि) अथवा तुला (उच्च)</td>
+              <td>केंद्र (१, ४, ७, १०)</td>
+              <td>अनुशासन, संगठन क्षमता, प्रशासन, परिश्रम और दीर्घकालिक उपलब्धियाँ।</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ASHUBHA, DOSHA & MISHRITA YOGAS -->
+    <section id="sec-ashubha" class="narrative-section reveal-item">
+      <div class="section-header">
+        <p class="coord-label">चतुर्थ एवं पंचम अध्याय · अशुभ, दोष तथा मिश्रित योग</p>
+        <h2 class="section-title">प्रचलित धारणाओं से इतर: शास्त्रीय ग्रंथ चुनौतीपूर्ण और मिश्रित योगों को संदर्भ-सापेक्ष मानते हैं</h2>
+      </div>
+
+      <p class="prose">
+        अशुभ या चुनौतीपूर्ण योगों को लेकर समाज में अनेक अतिशयोक्तियाँ प्रचलित हैं। शास्त्रीय ज्योतिष किसी एक युति या अक्ष के आधार पर अंतिम निष्कर्ष नहीं निकालता, बल्कि शुभ दृष्टि, ग्रह बल, लग्नानुसार कार्यात्मक स्वभाव और दशा का परीक्षण करता है।
+      </p>
+
+      <div class="split-grid">
+        <!-- Challenging Yogas -->
+        <div class="panel">
+          <span class="badge badge-coral">चतुर्थ अध्याय · अशुभ एवं दोष</span>
+          <h3 class="subhead">चुनौतीपूर्ण योग व शास्त्रीय तथ्य</h3>
+
+          <div style="display:flex; flex-direction:column; gap:var(--space-md); margin-top:var(--space-md);">
+            <div class="observation-well">
+              <strong style="color:var(--data-4);">१. कालसर्प योग:</strong>
+              <p style="margin:var(--space-xs) 0 0 0; font-family:var(--font-body); font-size:0.95rem; color:var(--on-surface-variant);">
+                आधुनिक परिभाषा के अनुसार जब सातों ग्रह (सूर्य से शनि) राहु-केतु अक्ष के एक ही ओर हों, तब यह माना जाता है। कुछ परंपराएँ इसे संघर्ष व अस्थिरता से जोड़ती हैं। <strong style="color:var(--on-surface);">शास्त्रीय तथ्य:</strong> प्राचीन प्रमुख होरा ग्रंथों में यह लोकप्रिय परिभाषा और इसके व्यापक फलादेश उसी रूप में स्पष्ट स्थापित नहीं मिलते। अतः इसे प्रत्येक कुंडली में अनिवार्यतः अशुभ मानना उचित नहीं है।
+              </p>
+            </div>
+
+            <div class="observation-well">
+              <strong style="color:var(--data-4);">२. विष योग:</strong>
+              <p style="margin:var(--space-xs) 0 0 0; font-family:var(--font-body); font-size:0.95rem; color:var(--on-surface-variant);">
+                चंद्रमा (मन) और शनि (विलंब, उत्तरदायित्व) की युति को कई परंपराएँ विष योग कहती हैं, जो मानसिक गंभीरता, चिंता या भावनात्मक दबाव से जोड़ी जाती है। किंतु केवल युति से निर्णय न करें—चंद्र स्थिति, शनि बल, शुभ दृष्टि व दशा देखें। राहु या मंगल के साथ चंद्र युति को एक ही शास्त्रीय विष योग नहीं मानना चाहिए।
+              </p>
+            </div>
+
+            <div class="observation-well">
+              <strong style="color:var(--data-4);">३. केंद्राधिपति दोष:</strong>
+              <p style="margin:var(--space-xs) 0 0 0; font-family:var(--font-body); font-size:0.95rem; color:var(--on-surface-variant);">
+                जब स्वाभाविक शुभ ग्रह (गुरु, शुक्र, बुध, बलवान चंद्रमा) केंद्र भावों के स्वामी बनते हैं, तो कुछ लग्नों में उनकी शुभ फल देने की क्षमता में कमी मानी जाती है। <strong style="color:var(--on-surface);">महत्वपूर्ण अंतर:</strong> केवल मंगल या शनि के केंद्र भाव का स्वामी होने से केंद्राधिपति दोष नहीं बनता।
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mixed Yogas -->
+        <div class="panel">
+          <span class="badge badge-brass">पंचम अध्याय · मिश्रित योग</span>
+          <h3 class="subhead">परिस्थितियों के अनुसार बदलने वाले फल</h3>
+
+          <div style="display:flex; flex-direction:column; gap:var(--space-md); margin-top:var(--space-md);">
+            <div class="observation-well">
+              <strong style="color:var(--primary);">१. विपरीत राज योग (त्रिक भाव: ६, ८, १२):</strong>
+              <p style="margin:var(--space-xs) 0 var(--space-sm) 0; font-family:var(--font-body); font-size:0.95rem; color:var(--on-surface-variant);">
+                जब त्रिक भावों (६, ८, १२) के स्वामी अन्य या स्व-त्रिक भावों में स्थित हों, तो कठिन परिस्थितियों से उबरने, विरोधियों पर विजय, संघर्ष के बाद सफलता और आत्मनिर्भरता का योग बनता है।
+              </p>
+              <ul style="margin:0; padding-left:var(--space-lg); font-family:var(--font-body); font-size:0.92rem; color:var(--on-surface);">
+                <li><strong>हर्ष योग:</strong> जब षष्ठेश छठे भाव में स्थित हो।</li>
+                <li><strong>सरल योग:</strong> जब अष्टमेश आठवें भाव में स्थित हो।</li>
+                <li><strong>विमल योग:</strong> जब द्वादशेश बारहवें भाव में स्थित हो।</li>
+              </ul>
+              <p style="margin:var(--space-sm) 0 0 0; font-family:var(--font-body); font-size:0.88rem; color:var(--on-surface-variant);">
+                <em>नोट:</em> विभिन्न ग्रंथों में इसके नियमों में भिन्नताएँ हैं; अतः केवल षष्ठेश और अष्टमेश की सामान्य युति को हर स्थिति में विपरीत राजयोग घोषित नहीं करना चाहिए।
+              </p>
+            </div>
+
+            <div class="observation-well">
+              <strong style="color:var(--primary);">२. शकट योग (गुरु-चंद्र ६/८ संबंध):</strong>
+              <p style="margin:var(--space-xs) 0 0 0; font-family:var(--font-body); font-size:0.95rem; color:var(--on-surface-variant);">
+                यदि गुरु, चंद्रमा से छठे या आठवें स्थान में हो, तो शकट योग बनता है। इसे आर्थिक उतार-चढ़ाव तथा सफलता-असफलता के क्रम से जोड़ा गया है। किंतु यदि गुरु केंद्र में हो अथवा अन्य शुभ प्रभाव प्राप्त कर रहा हो, तो इस योग के परिणामों में सकारात्मक परिवर्तन हो सकता है।
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 5 PILLARS OF STRENGTH & DASHA-GOCHAR SIMULATOR -->
+    <section id="sec-strength" class="narrative-section reveal-item">
+      <div class="section-header">
+        <p class="coord-label">षष्ठ एवं सप्तम अध्याय · वास्तविक फल निर्धारण</p>
+        <h2 class="section-title">किसी योग का नाम नहीं, बल्कि ग्रहों की पाँच-स्तरीय शक्ति और दशा-गोचर ही परिणाम प्रकट करते हैं</h2>
+      </div>
+
+      <p class="prose">
+        एक ही योग दो अलग-अलग जन्मकुंडलियों में बिल्कुल भिन्न परिणाम दे सकता है। शास्त्रीय फलादेश में किसी भी योग की वास्तविक क्षमता को तौलने के लिए पाँच शक्ति-कारकों तथा समय-निर्धारण के दो आधारों (दशा और गोचर) का संयुक्त अध्ययन किया जाता है।
+      </p>
+
+      <div class="triad-grid">
+        <div class="panel-low">
+          <span class="coord-label">०१ · राशि बल</span>
+          <p class="prose-muted" style="margin-top:var(--space-xs);">स्वराशि, उच्च राशि या मूल त्रिकोण में ग्रह को विशेष बल मिलता है; नीच या शत्रु राशि में फलक्षमता का पृथक परीक्षण आवश्यक है।</p>
+        </div>
+        <div class="panel-low">
+          <span class="coord-label">०२ · भाव स्थिति</span>
+          <p class="prose-muted" style="margin-top:var(--space-xs);">ग्रह किस भाव में बैठा है—जैसे दशम भाव में स्थित ग्रह का संबंध कर्म, व्यवसाय और सामाजिक प्रतिष्ठा से हो सकता है।</p>
+        </div>
+        <div class="panel-low">
+          <span class="coord-label">०३ · दृष्टि</span>
+          <p class="prose-muted" style="margin-top:var(--space-xs);">गुरु की दृष्टि शुभ प्रभाव दे सकती है, जबकि शनि की दृष्टि अनुशासन, विलंब या उत्तरदायित्व बढ़ा सकती है।</p>
+        </div>
+        <div class="panel-low">
+          <span class="coord-label">०४ · युति</span>
+          <p class="prose-muted" style="margin-top:var(--space-xs);">एक ही भाव/राशि में ग्रहों के एकत्र होने पर उनकी प्रकृति, अंशात्मक दूरी, बल और भावाधिपत्य का विचार आवश्यक है।</p>
+        </div>
+        <div class="panel-low">
+          <span class="coord-label">०५ · ग्रह बल</span>
+          <p class="prose-muted" style="margin-top:var(--space-xs);">ग्रह के वास्तविक बल का निर्धारण षड्बल, अवस्था, दिग्बल और कालबल जैसे पारंपरिक मानकों से किया जाता है।</p>
+        </div>
+        <div class="panel-low">
+          <span class="coord-label">०६ · दशा एवं गोचर</span>
+          <p class="prose-muted" style="margin-top:var(--space-xs);">जब योगकर्ता ग्रह की महादशा-अंतरदशा आती है और गोचर (जैसे पंचम भाव पर गुरु गोचर) अनुकूल होता है, तभी फल प्रकट होता है।</p>
+        </div>
+      </div>
+
+      <!-- Interactive Phaladesh Evaluator -->
+      <div class="panel">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-md);">
+          <div>
+            <span class="coord-label">फलादेश समन्वय परीक्षक (अध्याय ६ व ७)</span>
+            <h3 class="subhead" style="margin:var(--space-xs) 0 0 0;">योग के वास्तविक फल पर बल, दृष्टि और दशा का प्रभाव जाँचें</h3>
+          </div>
+          <span class="badge badge-sky" id="sim-status-badge">सशक्त एवं सक्रिय फल</span>
+        </div>
+
+        <div class="control-row" style="margin-bottom:var(--space-lg);">
+          <div class="field-group">
+            <label class="field-label" for="sim-rashi">१. राशि बल (ग्रह स्थिति)</label>
+            <select class="field-select" id="sim-rashi" onchange="updatePhaladeshSim()">
+              <option value="strong" selected>स्वराशि / उच्च / मूल त्रिकोण</option>
+              <option value="medium">मित्र या सम राशि</option>
+              <option value="weak">नीच अथवा शत्रु राशि</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-aspect">२. दृष्टि एवं युति प्रभाव</label>
+            <select class="field-select" id="sim-aspect" onchange="updatePhaladeshSim()">
+              <option value="benefic" selected>शुभ ग्रह (गुरु/शुक्र) दृष्टि व युति</option>
+              <option value="mixed">मिश्रित या तटस्थ प्रभाव</option>
+              <option value="afflicted">तीव्र पाप प्रभाव / अस्त / निकट युति दबाव</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-bala">३. षड्बल व अवस्था बल</label>
+            <select class="field-select" id="sim-bala" onchange="updatePhaladeshSim()">
+              <option value="high" selected>पर्याप्त षड्बल, दिग्बल व उत्तम अवस्था</option>
+              <option value="moderate">मध्यम पारंपरिक बल</option>
+              <option value="low">निर्बल अवस्था / बलहीन</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="sim-dasha">४. दशा एवं गोचर सक्रियता</label>
+            <select class="field-select" id="sim-dasha" onchange="updatePhaladeshSim()">
+              <option value="active" selected>योगकर्ता ग्रह की अनुकूल महादशा + शुभ गोचर</option>
+              <option value="partial">दशा अनुकूल, पर गोचर सामान्य</option>
+              <option value="dormant">योगकर्ता ग्रह की दशा अनुपस्थित</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="observation-well" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm); margin-bottom:var(--space-sm);">
+            <strong id="sim-headline" style="font-family:var(--font-headline); font-size:1.25rem; color:var(--primary);">प्रबल संभावना एवं समयबद्ध फल-प्राप्ति</strong>
+            <span id="sim-score-label" style="font-family:var(--font-label); font-size:var(--label-size); color:var(--tertiary);">प्रभाव सूचकांक: उच्च</span>
+          </div>
+          <div class="meter-track" style="margin-bottom:var(--space-md);">
+            <div class="meter-fill" id="sim-meter-bar"></div>
+          </div>
+          <p id="sim-explanation" style="margin:0; font-family:var(--font-body); color:var(--on-surface-variant); font-size:0.95rem;"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: CASE STUDY (DHANU LAGNA) & REMEDIES -->
+    <section id="sec-case" class="narrative-section reveal-item">
+      <div class="section-header">
+        <p class="coord-label">अष्टम एवं नवम अध्याय · व्यावहारिक विश्लेषण तथा उपाय-विवेक</p>
+        <h2 class="section-title">धनु लग्न प्रकरण अध्ययन: एक ही कुंडली में गजकेसरी और कालसर्प दोनों हों, तो निर्णय कैसे करें?</h2>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <span class="badge badge-mint">नवम अध्याय · कुंडली उदाहरण (धनु लग्न)</span>
+          <h3 class="subhead">व्यवस्थित शास्त्रीय विश्लेषण की विधि</h3>
+          <p class="prose-muted" style="margin-bottom:var(--space-md);">
+            मान लीजिए किसी जन्मकुंडली में <strong>धनु लग्न</strong> है। प्रथम भाव में <strong>गुरु (स्वराशि धनु)</strong> और सप्तम भाव में <strong>चंद्रमा (मिथुन राशि)</strong> स्थित हैं।
+          </p>
+          <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+            <div class="observation-well">
+              <strong style="color:var(--data-3);">चरण १ — गजकेसरी योग की पुष्टि:</strong>
+              <p style="margin:var(--space-xs) 0 0 0; font-family:var(--font-body); font-size:0.93rem; color:var(--on-surface-variant);">
+                गुरु और चंद्रमा एक-दूसरे से सप्तम केंद्र संबंध में हैं, तथा गुरु अपनी स्वराशि धनु में होने से अत्यंत बलवान है। इससे ज्ञान, शिक्षा, व्यक्तित्व और सामाजिक प्रतिष्ठा की शुभ संभावना बनती है।
+              </p>
+            </div>
+            <div class="observation-well">
+              <strong style="color:var(--primary);">चरण २ — कालसर्प की स्थिति में सावधानी:</strong>
+              <p style="margin:var(--space-xs) 0 0 0; font-family:var(--font-body); font-size:0.93rem; color:var(--on-surface-variant);">
+                यदि इसी कुंडली में सभी सात ग्रह राहु-केतु अक्ष के एक ही ओर हों, तो प्रचलित परिभाषानुसार कालसर्प योग माना जा सकता है—किंतु केवल इसके आधार पर विवाह, स्वास्थ्य या करियर में निश्चित बाधाओं की भविष्यवाणी नहीं करनी चाहिए।
+              </p>
+            </div>
+            <div class="observation-well">
+              <strong style="color:var(--tertiary);">चरण ३ — पृथक भाव परीक्षण:</strong>
+              <p style="margin:var(--space-xs) 0 0 0; font-family:var(--font-body); font-size:0.93rem; color:var(--on-surface-variant);">
+                विवाह व करियर आदि के लिए सप्तम भाव, सप्तमेश, लग्न, अष्टम भाव, संबंधित कारक ग्रह और चल रही दशा का अलग-अलग विश्लेषण अनिवार्य है।
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="badge badge-sky">अष्टम अध्याय · पारंपरिक उपाय एवं रत्न सावधानी</span>
+          <h3 class="subhead">उपायों की परंपरा और तार्किक सीमा</h3>
+          <p class="prose-muted" style="margin-bottom:var(--space-md);">
+            वैदिक ज्योतिष परंपरा में ग्रह-शांति हेतु मंत्र जाप, दान, व्रत, पूजा और धार्मिक अनुष्ठानों का उल्लेख मिलता है:
+          </p>
+          <ul style="margin:0 0 var(--space-md) 0; padding-left:var(--space-lg); color:var(--on-surface); font-size:0.95rem;">
+            <li style="margin-bottom:var(--space-xs);"><strong>गुरु:</strong> गुरुवार को पीली वस्तुओं एवं चने की दाल का दान।</li>
+            <li style="margin-bottom:var(--space-xs);"><strong>शुक्र:</strong> शुक्रवार को सफेद वस्तुओं का दान।</li>
+            <li style="margin-bottom:var(--space-xs);"><strong>चंद्रमा:</strong> सोमवार का व्रत, चंद्र मंत्र जाप एवं शिव आराधना।</li>
+            <li style="margin-bottom:var(--space-xs);"><strong>शनि:</strong> सेवा, दान, अनुशासन एवं जरूरतमंद व्यक्तियों की सहायता।</li>
+            <li><strong>राहु एवं केतु:</strong> मंत्र जाप एवं पारंपरिक धार्मिक शांति कर्म।</li>
+          </ul>
+
+          <div class="thesis-callout" style="padding:var(--space-md);">
+            <p class="thesis-callout-label">रत्न धारण चेतावनी एवं वैज्ञानिक दृष्टिकोण</p>
+            <p style="font-size:0.92rem;">
+              पुखराज, हीरा, मोती और गोमेद जैसे रत्न केवल ग्रह का स्वाभाविक कारकत्व देखकर धारण न करें—लग्न, भावाधिपत्य, स्थिति और बल का परीक्षण आवश्यक है। साथ ही, <strong>इन पारंपरिक उपायों से ज्योतिषीय फल निश्चित रूप से बदलते हैं, इसका आधुनिक वैज्ञानिक प्रमाण उपलब्ध नहीं है</strong>; अतः इन्हें धार्मिक व पारंपरिक आस्था के रूप में समझना अधिक उचित है।
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: CLASSICAL TEXTS & CONCLUSION -->
+    <section id="sec-texts" class="narrative-section reveal-item">
+      <div class="section-header">
+        <p class="coord-label">दशम अध्याय एवं उपसंहार · प्रमाणिक ग्रंथ परंपरा</p>
+        <h2 class="section-title">आधुनिक प्रचलित परिभाषाओं के बजाय प्राचीन होरा ग्रंथों के मूल श्लोकों से मिलान ही शास्त्रीय अध्ययन है</h2>
+      </div>
+
+      <div class="triad-grid">
+        <div class="panel-low">
+          <span class="coord-label">ग्रंथ ०१</span>
+          <h3 class="subhead">बृहत् पराशर होरा शास्त्र</h3>
+          <p class="prose-muted">ग्रहों के स्वभाव, भावाधिपत्य, दृष्टि, दशा प्रणाली तथा विभिन्न राजयोगों और अन्य योगों का विस्तृत मूल विवेचन।</p>
+        </div>
+        <div class="panel-low">
+          <span class="coord-label">ग्रंथ ०२ · महर्षि मंत्रेश्वर</span>
+          <h3 class="subhead">फलदीपिका</h3>
+          <p class="prose-muted">ग्रहों के विशिष्ट फल, द्वादश भाव विचार तथा प्रमुख शुभ-अशुभ योगों का सुव्यवस्थित शास्त्रीय वर्णन।</p>
+        </div>
+        <div class="panel-low">
+          <span class="coord-label">ग्रंथ ०३</span>
+          <h3 class="subhead">जातक पारिजात</h3>
+          <p class="prose-muted">ग्रहों की स्थिति, योग निर्माण के सूक्ष्म नियम, ग्रह बल और जन्मकुंडली फलादेश का गहन विवेचन।</p>
+        </div>
+        <div class="panel-low">
+          <span class="coord-label">ग्रंथ ०४ · वराहमिहिर</span>
+          <h3 class="subhead">बृहत् जातक</h3>
+          <p class="prose-muted">जातक ज्योतिष के अनेक मूल सिद्धांतों, ग्रह-प्रकृति और योग-फलादेश की प्राचीन आधारशिला।</p>
+        </div>
+      </div>
+
+      <details class="shastra-details">
+        <summary>शास्त्रीय ग्रंथ अध्ययन हेतु शोध विधि (दशम अध्याय निर्देश)</summary>
+        <p class="prose-muted" style="max-width:none;">
+          इन चारों प्रमुख ग्रंथों का अध्ययन करते समय केवल किसी प्रचलित आधुनिक परिभाषा को प्राचीन ग्रंथों का सिद्धांत नहीं मान लेना चाहिए। प्रामाणिक निष्कर्ष के लिए <strong>मूल संस्कृत श्लोक, अध्याय, श्लोक संख्या तथा उपलब्ध पाठांतरों का मिलान</strong> करना आवश्यक है।
+        </p>
+      </details>
+
+      <div class="thesis-callout" style="max-width:none;">
+        <p class="thesis-callout-label">उपसंहार · समन्वित फलादेश का मूल मंत्र</p>
+        <p>
+          भारतीय ज्योतिष में योग केवल ग्रहों का सामान्य संयोजन नहीं है, बल्कि यह ग्रहों, भावों, राशियों और उनके पारस्परिक संबंधों का एक व्यवस्थित विज्ञान है। एक ही योग दो अलग-अलग जन्मकुंडलियों में भिन्न परिणाम दे सकता है। वास्तविक ज्योतिषीय अध्ययन वही है, जिसमें प्रत्येक ग्रह और प्रत्येक भाव का स्वतंत्र परीक्षण करने के बाद सभी योगों का समन्वित विश्लेषण किया जाए।
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    <p style="margin:0 0 var(--space-xs) 0;">
+      <strong>स्रोत आधार:</strong> प्रस्तुत संवादात्मक विवरण दिए गए शास्त्रीय नोट <em>“भारतीय ज्योतिष में योग एवं ग्रह फलादेश — एक विस्तृत शास्त्रीय विवेचन”</em> (अध्याय १ से १०) तथा उसमें उल्लिखित ग्रंथों (बृहत् पराशर होरा शास्त्र, फलदीपिका, जातक पारिजात, बृहत् जातक) पर आधारित है।
+    </p>
+  </footer>
+
+  <script>
+    // 1. Navagraha Data (Backtick literals for safety)
+    const PLANETS_DATA = {
+      surya: {
+        name: `सूर्य`,
+        nature: `स्वाभाविक पाप ग्रह`,
+        badgeClass: `badge-coral`,
+        karaka: `आत्मा, आत्मविश्वास, नेतृत्व, पिता, प्रतिष्ठा और शासन।`,
+        note: `सूर्य कुंडली में स्वाभाविक पाप ग्रह की श्रेणी में आता है, परंतु केंद्र-त्रिकोण भावाधिपत्य व बल के अनुसार राजयोग एवं शासन-प्रतिष्ठा में सहायक होता है।`,
+        angle: -90,
+        colorVar: `--data-4`
+      },
+      chandra: {
+        name: `चंद्रमा`,
+        nature: `पक्ष व बलानुसार शुभ ग्रह`,
+        badgeClass: `badge-sky`,
+        karaka: `मन, भावनाएँ, माता, मानसिक शांति और जनसंपर्क।`,
+        note: `चंद्रमा की शुभता उसके पक्ष और बल पर निर्भर करती है। बलवान चंद्रमा स्वाभाविक शुभ ग्रह है—जो गुरु से गजकेसरी या शकट योग तथा शनि से विष योग के प्रसंग में प्रमुख है।`,
+        angle: -50,
+        colorVar: `--data-2`
+      },
+      mangal: {
+        name: `मंगल`,
+        nature: `स्वाभाविक पाप ग्रह`,
+        badgeClass: `badge-coral`,
+        karaka: `साहस, पराक्रम, भूमि, संपत्ति, छोटे भाई और ऊर्जा।`,
+        note: `मेष, वृश्चिक या मकर राशि में केंद्र भाव (१, ४, ७, १०) में स्थित होने पर मंगल 'रुचक' पंचमहापुरुष योग बनाता है। केंद्र स्वामी होने से इस पर केंद्राधिपति दोष लागू नहीं होता।`,
+        angle: -10,
+        colorVar: `--data-4`
+      },
+      budha: {
+        name: `बुध`,
+        nature: `संगति-सापेक्ष शुभ ग्रह`,
+        badgeClass: `badge-sky`,
+        karaka: `बुद्धि, वाणी, गणना, व्यापार, लेखन और संचार।`,
+        note: `बुध की प्रकृति उसके साथ स्थित ग्रहों से प्रभावित होती है। मिथुन या कन्या राशि में केंद्र भाव में होने पर 'भद्र' पंचमहापुरुष योग तथा धन योगों में व्यापारिक आय का कारक बनता है।`,
+        angle: 30,
+        colorVar: `--data-2`
+      },
+      guru: {
+        name: `गुरु`,
+        nature: `स्वाभाविक शुभ ग्रह`,
+        badgeClass: `badge-mint`,
+        karaka: `ज्ञान, धर्म, शिक्षा, संतान, भाग्य और सद्बुद्धि।`,
+        note: `गुरु धन और समृद्धि का प्रमुख कारक है। धनु, मीन या कर्क राशि में केंद्र में 'हंस योग' और चंद्रमा से केंद्र में 'गजकेसरी योग' बनाता है; गुरु की दृष्टि शुभ प्रभाव प्रदान करती है।`,
+        angle: 70,
+        colorVar: `--data-3`
+      },
+      shukra: {
+        name: `शुक्र`,
+        nature: `स्वाभाविक शुभ ग्रह`,
+        badgeClass: `badge-mint`,
+        karaka: `प्रेम, विवाह, दांपत्य सुख, सौंदर्य, कला और भौतिक सुख-सुविधाएँ।`,
+        note: `वृषभ, तुला या मीन राशि में केंद्र भाव में होने पर 'मालव्य' पंचमहापुरुष योग का निर्माण करता है। कुछ लग्नों में केंद्र स्वामी होने पर केंद्राधिपति दोष का विचार किया जाता है।`,
+        angle: 110,
+        colorVar: `--data-3`
+      },
+      shani: {
+        name: `शनि`,
+        nature: `स्वाभाविक पाप ग्रह`,
+        badgeClass: `badge-coral`,
+        karaka: `कर्म, परिश्रम, अनुशासन, आयु, विलंब और दीर्घकालिक परिणाम।`,
+        note: `मकर, कुंभ या तुला में केंद्र में होने पर 'शश' पंचमहापुरुष योग बनाता है। चंद्रमा से युति को विष योग तथा इसकी दृष्टि को अनुशासन व उत्तरदायित्व से जोड़ा जाता है।`,
+        angle: 150,
+        colorVar: `--data-4`
+      },
+      rahu: {
+        name: `राहु`,
+        nature: `छाया / स्वाभाविक पाप ग्रह`,
+        badgeClass: `badge-brass`,
+        karaka: `भौतिक आकांक्षाएँ, असामान्य अनुभव, विदेशी संपर्क और अप्रत्याशित परिस्थितियाँ।`,
+        note: `केतु के साथ अक्ष बनाकर आधुनिक प्रचलित कालसर्प योग की परिभाषा में आता है, यद्यपि प्राचीन प्रमुख होरा ग्रंथों में इसके प्रचलित फलादेश स्पष्ट स्थापित नहीं हैं।`,
+        angle: 190,
+        colorVar: `--data-1`
+      },
+      ketu: {
+        name: `केतु`,
+        nature: `छाया / स्वाभाविक पाप ग्रह`,
+        badgeClass: `badge-brass`,
+        karaka: `वैराग्य, आध्यात्मिकता, अंतर्ज्ञान और मोक्षमार्ग।`,
+        note: `राहु के विपरीत अक्ष पर स्थित रहकर आध्यात्मिक अंतर्ज्ञान से जुड़ा है। इसके लिए मंत्र जाप व पारंपरिक शांति कर्म का विधान विभिन्न परंपराओं में मिलता है।`,
+        angle: 230,
+        colorVar: `--data-1`
+      }
+    };
+
+    function renderMandala(activeKey) {
+      const container = document.getElementById('mandala-nodes');
+      if (!container) return;
+      const cx = 180;
+      const cy = 180;
+      const r = 118;
+      let html = '';
+
+      Object.keys(PLANETS_DATA).forEach(function(key) {
+        const p = PLANETS_DATA[key];
+        const rad = (p.angle * Math.PI) / 180;
+        const x = Math.round(cx + r * Math.cos(rad));
+        const y = Math.round(cy + r * Math.sin(rad));
+        const isActive = key === activeKey;
+        const nodeRadius = isActive ? 22 : 17;
+        const fillStyle = isActive ? `var(--primary-container)` : `var(--surface-container)`;
+        const strokeStyle = isActive ? `var(--primary)` : `var(${p.colorVar})`;
+        const strokeW = isActive ? 2.5 : 1.25;
+
+        html += `<g style="cursor:pointer;" onclick="selectPlanet('${key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectPlanet('${key}');}" role="button" tabindex="0" aria-label="${p.name}">`;
+        html += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${isActive ? 'var(--primary)' : 'var(--outline-variant)'}" stroke-width="${isActive ? 1.5 : 1}" stroke-dasharray="${isActive ? 'none' : '3 3'}"/>`;
+        html += `<circle cx="${x}" cy="${y}" r="${nodeRadius}" fill="${fillStyle}" stroke="${strokeStyle}" stroke-width="${strokeW}"/>`;
+        html += `<text x="${x}" y="${y + 4}" text-anchor="middle" fill="${isActive ? 'var(--primary)' : 'var(--on-surface)'}" font-family="var(--font-body)" font-size="${isActive ? 12 : 11}" font-weight="${isActive ? 700 : 500}">${p.name}</text>`;
+        html += `</g>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function selectPlanet(key) {
+      const p = PLANETS_DATA[key];
+      if (!p) return;
+
+      Object.keys(PLANETS_DATA).forEach(function(k) {
+        const btn = document.getElementById(`btn-planet-${k}`);
+        if (btn) {
+          btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+        }
+      });
+
+      const nameEl = document.getElementById('pd-name');
+      const badgeEl = document.getElementById('pd-nature-badge');
+      const karakaEl = document.getElementById('pd-karaka');
+      const noteEl = document.getElementById('pd-note');
+
+      if (nameEl) nameEl.textContent = p.name;
+      if (badgeEl) {
+        badgeEl.textContent = p.nature;
+        badgeEl.className = `badge ${p.badgeClass}`;
+      }
+      if (karakaEl) karakaEl.innerHTML = `<strong>प्रमुख कारकत्व:</strong> ${p.karaka}`;
+      if (noteEl) noteEl.textContent = p.note;
+
+      renderMandala(key);
+    }
+
+    // 2. North Indian Kundali Geometry & Presets
+    const HOUSES_GEOM = [
+      { id: 1,  pts: `200,10 295,105 200,200 105,105`, cx: 200, cy: 105, numX: 200, numY: 42,  isKendra: true,  role: `प्रथम भाव (लग्न) — केंद्र एवं त्रिकोण दोनों; व्यक्तित्व व देह।` },
+      { id: 2,  pts: `10,10 200,10 105,105`,          cx: 105, cy: 58,  numX: 105, numY: 28,  isKendra: false, role: `द्वितीय भाव (धन भाव) — संचित धन एवं वाणी।` },
+      { id: 3,  pts: `10,10 105,105 10,200`,          cx: 52,  cy: 105, numX: 26,  numY: 108, isKendra: false, role: `तृतीय भाव — साहस, पराक्रम एवं छोटे भाई।` },
+      { id: 4,  pts: `10,200 105,105 200,200 105,295`,cx: 105, cy: 200, numX: 44,  numY: 204, isKendra: true,  role: `चतुर्थ भाव (केंद्र) — सुख, माता एवं भूमि।` },
+      { id: 5,  pts: `10,200 105,295 10,390`,         cx: 52,  cy: 295, numX: 26,  numY: 298, isKendra: false, role: `पंचम भाव (त्रिकोण) — विद्या, बुद्धि, संतान एवं पूर्वपुण्य।` },
+      { id: 6,  pts: `10,390 105,295 200,390`,        cx: 105, cy: 348, numX: 105, numY: 378, isKendra: false, role: `षष्ठ भाव (त्रिक भाव) — रोग, ऋण, शत्रु एवं संघर्ष।` },
+      { id: 7,  pts: `200,200 295,295 200,390 105,295`,cx: 200, cy: 295, numX: 200, numY: 365, isKendra: true,  role: `सप्तम भाव (केंद्र) — दांपत्य, साझेदारी एवं जनसंपर्क।` },
+      { id: 8,  pts: `200,390 295,295 390,390`,       cx: 295, cy: 348, numX: 295, numY: 378, isKendra: false, role: `अष्टम भाव (त्रिक भाव) — आयु, आकस्मिक परिवर्तन एवं गहन शोध।` },
+      { id: 9,  pts: `295,295 390,200 390,390`,       cx: 348, cy: 295, numX: 374, numY: 298, isKendra: false, role: `नवम भाव (त्रिकोण) — भाग्य, धर्म एवं उच्च शिक्षा।` },
+      { id: 10, pts: `200,200 295,105 390,200 295,295`,cx: 295, cy: 200, numX: 356, numY: 204, isKendra: true,  role: `दशम भाव (केंद्र) — कर्म, व्यवसाय, शासन एवं सामाजिक प्रतिष्ठा।` },
+      { id: 11, pts: `295,105 390,10 390,200`,        cx: 348, cy: 105, numX: 374, numY: 108, isKendra: false, role: `एकादश भाव (लाभ भाव) — आय, लाभ एवं आर्थिक संचय।` },
+      { id: 12, pts: `200,10 390,10 295,105`,         cx: 295, cy: 58,  numX: 295, numY: 28,  isKendra: false, role: `द्वादश भाव (त्रिक भाव) — व्यय, मोक्ष एवं विदेशी संपर्क।` }
+    ];
+
+    const KUNDALI_PRESETS = {
+      gajakesari: {
+        title: `गजकेसरी योग (अध्याय ९ उदाहरण)`,
+        badge: `शुभ योग`,
+        badgeClass: `badge-mint`,
+        lagnaLabel: `धनु लग्न चक्र (राशि ९ प्रथम भाव में)`,
+        rule: `नियम: गुरु, चंद्रमा से प्रथम, चतुर्थ, सप्तम या दशम स्थान (केंद्र) में हो।`,
+        desc: `यहाँ धनु लग्न के प्रथम भाव में स्वराशि का गुरु स्थित है और सप्तम भाव (मिथुन) में चंद्रमा। दोनों परस्पर सप्तम केंद्र संबंध में होने से गजकेसरी योग बनता है, जो ज्ञान, शिक्षा और प्रतिष्ठा का संकेत देता है।`,
+        caution: `यदि इसी कुंडली में सातों ग्रह राहु-केतु के एक ओर हों, तो प्रचलित कालसर्प योग भी बन सकता है—किंतु बिना सप्तम भाव, सप्तमेश, अष्टम भाव व दशा देखे बाधा की भविष्यवाणी न करें।`,
+        activeHouses: [1, 7],
+        connections: [[1, 7]],
+        planets: {
+          1: [{ name: `गुरु (स्व)`, cls: `kundali-planet-benefic` }],
+          7: [{ name: `चंद्र`, cls: `kundali-planet-sky` }]
+        }
+      },
+      rajyoga: {
+        title: `धर्म-कर्माधिपति राजयोग`,
+        badge: `शुभ योग`,
+        badgeClass: `badge-mint`,
+        lagnaLabel: `केंद्र (१०) व त्रिकोण (५ / ९) स्वामी संबंध`,
+        rule: `नियम: केंद्र (१, ४, ७, १०) और त्रिकोण (१, ५, ९) भावों के स्वामियों की युति, दृष्टि या राशि परिवर्तन।`,
+        desc: `प्रस्तुत उदाहरण में पंचमेश और दशमेश की दशम भाव में युति तथा नवमेश का दृष्टि-संबंध दिखाया गया है। यह पद-प्रतिष्ठा, नेतृत्व और प्रशासनिक क्षमता का प्रमुख संकेत है।`,
+        caution: `राजयोग का प्रभावी फल तभी प्राप्त होता है, जब संबंधित ग्रह पर्याप्त बलवान हों और उनकी अनुकूल महादशा या अंतरदशा आए।`,
+        activeHouses: [10, 4],
+        connections: [[4, 10]],
+        planets: {
+          10: [{ name: `पंचमेश`, cls: `kundali-planet-benefic` }, { name: `दशमेश`, cls: `kundali-planet-benefic` }],
+          4: [{ name: `नवमेश`, cls: `kundali-planet-sky` }]
+        }
+      },
+      dhana: {
+        title: `धन योग`,
+        badge: `शुभ योग`,
+        badgeClass: `badge-mint`,
+        lagnaLabel: `द्वितीय (धन) व एकादश (लाभ) समन्वय`,
+        rule: `नियम: द्वितीय, पंचम, नवम, दशम व एकादश भावों के स्वामियों के बीच शुभ संबंध।`,
+        desc: `द्वितीयेश और एकादशेश का आपस में या त्रिकोणेश (पंचम/नवम स्वामी) से संबंध आर्थिक उन्नति व संपत्ति संचय के अवसर देता है। इसमें गुरु धन-समृद्धि, शुक्र भौतिक सुख व बुध व्यापारिक आय का कारक है।`,
+        caution: `धन योग का वास्तविक आर्थिक फल ग्रहों की शक्ति, दशा और संबंधित भावों की समग्र स्थिति पर निर्भर करता है।`,
+        activeHouses: [2, 11, 5, 9],
+        connections: [[2, 11]],
+        planets: {
+          11: [{ name: `द्वितीयेश`, cls: `kundali-planet-benefic` }, { name: `एकादशेश`, cls: `kundali-planet-benefic` }],
+          5: [{ name: `गुरु / बुध`, cls: `kundali-planet-sky` }]
+        }
+      },
+      hamsa: {
+        title: `हंस पंचमहापुरुष योग`,
+        badge: `शुभ योग`,
+        badgeClass: `badge-mint`,
+        lagnaLabel: `केंद्र भाव में उच्च या स्वराशि का गुरु`,
+        rule: `नियम: गुरु धनु, मीन (स्वराशि) या कर्क (उच्च) राशि में केंद्र भाव (१, ४, ७, १०) में स्थित हो।`,
+        desc: `प्रस्तुत स्थिति में चतुर्थ केंद्र भाव में उच्च या स्वराशि का गुरु स्थित है। यह योग ज्ञान, धर्म, शिक्षा, सदाचार और आध्यात्मिक उन्नति से संबंधित विशेष संभावनाओं को दर्शाता है।`,
+        caution: `स्वाभाविक शुभ ग्रह के केंद्राधिपत्य और अन्य ग्रहों की दृष्टि का परीक्षण कर ही फल की गहराई का अनुमान लगाएँ।`,
+        activeHouses: [4, 1, 7, 10],
+        connections: [],
+        planets: {
+          4: [{ name: `गुरु (उच्च/स्व)`, cls: `kundali-planet-benefic` }]
+        }
+      },
+      sakata: {
+        title: `शकट योग (मिश्रित योग)`,
+        badge: `मिश्रित योग`,
+        badgeClass: `badge-brass`,
+        lagnaLabel: `गुरु, चंद्रमा से छठे या आठवें भाव में`,
+        rule: `नियम: जब गुरु, चंद्रमा से षष्ठ (६) या अष्टम (८) स्थान में स्थित हो।`,
+        desc: `यहाँ चंद्रमा द्वितीय भाव में और गुरु उससे आठवें (नवम भाव में) स्थित है। इसे जीवन में आर्थिक उतार-चढ़ाव तथा सफलता-असफलता के क्रम से जोड़ा जाता है।`,
+        caution: `यदि गुरु केंद्र भाव (१, ४, ७, १०) में स्थित हो अथवा अन्य शुभ प्रभाव प्राप्त कर रहा हो, तो शकट योग के परिणामों में परिवर्तन हो सकता है।`,
+        activeHouses: [2, 9],
+        connections: [[2, 9]],
+        planets: {
+          2: [{ name: `चंद्र`, cls: `kundali-planet-sky` }],
+          9: [{ name: `गुरु (८वाँ)`, cls: `kundali-planet-benefic` }]
+        }
+      },
+      vipareeta: {
+        title: `विपरीत राजयोग (हर्ष, सरल, विमल)`,
+        badge: `मिश्रित योग`,
+        badgeClass: `badge-brass`,
+        lagnaLabel: `त्रिक भाव (६, ८, १२) स्वामियों की स्थिति`,
+        rule: `नियम: षष्ठेश छठे (हर्ष), अष्टमेश आठवें (सरल) या द्वादशेश बारहवें (विमल) में अथवा अन्य त्रिक भावों में हों।`,
+        desc: `ये योग कठिन परिस्थितियों से उबरने, विरोधियों पर विजय, संघर्ष के बाद सफलता और आत्मनिर्भरता का संकेत देते हैं।`,
+        caution: `विभिन्न ग्रंथों में इसके नियमों में भिन्नताएँ हैं; अतः केवल षष्ठेश और अष्टमेश की सामान्य युति को हर स्थिति में विपरीत राजयोग घोषित नहीं करना चाहिए।`,
+        activeHouses: [6, 8, 12],
+        connections: [],
+        planets: {
+          6: [{ name: `षष्ठेश (हर्ष)`, cls: `kundali-planet-benefic` }],
+          8: [{ name: `अष्टमेश (सरल)`, cls: `kundali-planet-sky` }],
+          12: [{ name: `द्वादशेश (विमल)`, cls: `kundali-planet-benefic` }]
+        }
+      },
+      visha: {
+        title: `विष योग (चुनौतीपूर्ण योग)`,
+        badge: `चुनौतीपूर्ण योग`,
+        badgeClass: `badge-coral`,
+        lagnaLabel: `चंद्रमा और शनि की युति`,
+        rule: `नियम: चंद्रमा (मन) और शनि (विलंब, उत्तरदायित्व) की एक ही भाव में युति या विशेष संबंध।`,
+        desc: `प्रस्तुत उदाहरण में चतुर्थ (मन-सुख) भाव में चंद्र और शनि की युति है। इसे मानसिक गंभीरता, चिंता, जिम्मेदारी या भावनात्मक दबाव की संभावना से जोड़ा जाता है।`,
+        caution: `केवल युति से फल तय न करें—चंद्र स्थिति, शनि बल, शुभ दृष्टि व दशा देखें। राहु या मंगल के साथ चंद्र युति को एक ही शास्त्रीय विष योग मानना उचित नहीं।`,
+        activeHouses: [4],
+        connections: [],
+        planets: {
+          4: [{ name: `चंद्र + शनि`, cls: `kundali-planet-malefic` }]
+        }
+      }
+    };
+
+    let activePresetObj = KUNDALI_PRESETS.gajakesari;
+    let selectedHouseId = 1;
+
+    function renderKundaliSVG(presetObj) {
+      const housesLayer = document.getElementById('kundali-houses-layer');
+      const linesLayer = document.getElementById('kundali-lines-layer');
+      const labelsLayer = document.getElementById('kundali-labels-layer');
+      if (!housesLayer || !linesLayer || !labelsLayer) return;
+
+      let housesHtml = '';
+      let labelsHtml = '';
+      let linesHtml = '';
+
+      HOUSES_GEOM.forEach(function(h) {
+        const isYogaActive = presetObj.activeHouses.indexOf(h.id) !== -1;
+        const isSelected = h.id === selectedHouseId;
+        let cls = 'kundali-house-poly';
+        if (h.isKendra) cls += ' is-kendra';
+        if (isYogaActive) cls += ' is-active-yoga';
+        if (isSelected) cls += ' is-selected';
+
+        housesHtml += `<polygon points="${h.pts}" class="${cls}" onclick="inspectHouse(${h.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();inspectHouse(${h.id});}" role="button" tabindex="0" aria-label="भाव ${h.id}"/>`;
+        labelsHtml += `<text x="${h.numX}" y="${h.numY}" text-anchor="middle" class="kundali-house-num">${h.id}</text>`;
+
+        const plist = presetObj.planets[h.id];
+        if (plist && plist.length > 0) {
+          const startY = h.cy - ((plist.length - 1) * 9);
+          plist.forEach(function(pl, idx) {
+            labelsHtml += `<text x="${h.cx}" y="${startY + idx * 18 + 4}" text-anchor="middle" class="kundali-planet-text ${pl.cls}">${pl.name}</text>`;
+          });
+        }
+      });
+
+      if (presetObj.connections && presetObj.connections.length > 0) {
+        presetObj.connections.forEach(function(pair) {
+          const h1 = HOUSES_GEOM[pair[0] - 1];
+          const h2 = HOUSES_GEOM[pair[1] - 1];
+          if (h1 && h2) {
+            linesHtml += `<line x1="${h1.cx}" y1="${h1.cy}" x2="${h2.cx}" y2="${h2.cy}" stroke="var(--primary)" stroke-width="1.5" stroke-dasharray="5 4" pointer-events="none"/>`;
+          }
+        });
+      }
+
+      housesLayer.innerHTML = housesHtml;
+      linesLayer.innerHTML = linesHtml;
+      labelsLayer.innerHTML = labelsHtml;
+    }
+
+    function loadKundaliPreset(key) {
+      const p = KUNDALI_PRESETS[key];
+      if (!p) return;
+      activePresetObj = p;
+
+      Object.keys(KUNDALI_PRESETS).forEach(function(k) {
+        const btn = document.getElementById(`preset-${k}`);
+        if (btn) btn.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+      });
+
+      const badge = document.getElementById('kundali-category-badge');
+      const lagnaLbl = document.getElementById('kundali-lagna-label');
+      const titleEl = document.getElementById('ky-title');
+      const ruleEl = document.getElementById('ky-rule');
+      const descEl = document.getElementById('ky-desc');
+      const cautEl = document.getElementById('ky-caution');
+
+      if (badge) {
+        badge.textContent = p.badge;
+        badge.className = `badge ${p.badgeClass}`;
+      }
+      if (lagnaLbl) lagnaLbl.textContent = p.lagnaLabel;
+      if (titleEl) titleEl.textContent = p.title;
+      if (ruleEl) ruleEl.textContent = p.rule;
+      if (descEl) descEl.textContent = p.desc;
+      if (cautEl) cautEl.textContent = p.caution;
+
+      selectedHouseId = p.activeHouses[0] || 1;
+      renderKundaliSVG(p);
+      inspectHouse(selectedHouseId);
+    }
+
+    function inspectHouse(houseId) {
+      selectedHouseId = houseId;
+      const h = HOUSES_GEOM[houseId - 1];
+      const p = activePresetObj;
+      if (p) renderKundaliSVG(p);
+
+      const hiEl = document.getElementById('hi-text');
+      if (hiEl && h) {
+        const plist = p && p.planets[houseId] ? p.planets[houseId].map(function(x){ return x.name; }).join(', ') : 'कोई चयनित ग्रह नहीं';
+        hiEl.innerHTML = `<strong style="color:var(--tertiary);">भाव ${h.id}:</strong> ${h.role} <br><span style="color:var(--on-surface);">इस उदाहरण में स्थिति: ${plist}</span>`;
+      }
+    }
+
+    // 3. Guru-Chandra Relative Distance Evaluator (Gajakesari vs Sakata)
+    function evaluateGuruChandraRelation() {
+      const chSel = document.getElementById('sel-chandra-house');
+      const guSel = document.getElementById('sel-guru-house');
+      const outEl = document.getElementById('gc-live-result');
+      if (!chSel || !guSel || !outEl) return;
+
+      const ch = parseInt(chSel.value, 10);
+      const gu = parseInt(guSel.value, 10);
+      const diff = ((gu - ch + 12) % 12) + 1;
+
+      let yogaLabel = '';
+      let badgeCls = 'badge-sky';
+      let msg = '';
+
+      if (diff === 1 || diff === 4 || diff === 7 || diff === 10) {
+        yogaLabel = `गजकेसरी योग (चंद्र से ${diff}वें केंद्र भाव में गुरु)`;
+        badgeCls = 'badge-mint';
+        msg = `गुरु, चंद्रमा से केंद्र स्थान (${diff}वाँ भाव) में स्थित हैं। यह बुद्धिमत्ता, ज्ञान और सामाजिक सम्मान की संभावना बनाता है—परंतु वास्तविक फल राशि, बल, पाप प्रभाव व भावाधिपत्य पर निर्भर रहेगा।`;
+      } else if (diff === 6 || diff === 8) {
+        yogaLabel = `शकट योग (चंद्र से ${diff}वें भाव में गुरु)`;
+        badgeCls = 'badge-brass';
+        msg = `गुरु, चंद्रमा से ${diff}वें भाव में होने से शकट योग की स्थिति है, जिसे आर्थिक उतार-चढ़ाव से जोड़ा जाता है। किंतु यदि गुरु लग्न से केंद्र भाव (${gu === 1 || gu === 4 || gu === 7 || gu === 10 ? 'जो यहाँ केंद्र में ही है!' : 'अन्य शुभ स्थिति'}) में हो, तो फल बदल सकते हैं।`;
+      } else {
+        yogaLabel = `सामान्य संबंध (चंद्र से ${diff}वाँ भाव)`;
+        badgeCls = 'badge-sky';
+        msg = `यहाँ न गजकेसरी केंद्र संबंध (१, ४, ७, १०) है और न ही शकट योग (६, ८)। फलादेश के लिए दोनों ग्रहों की राशि, दृष्टि व दशा देखें।`;
+      }
+
+      outEl.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-xs); margin-bottom:var(--space-xs);"><strong style="color:var(--on-surface); font-family:var(--font-body);">${yogaLabel}</strong><span class="badge ${badgeCls}">दूरी: ${diff}वाँ स्थान</span></div><p style="margin:0; font-family:var(--font-body); font-size:0.9rem; color:var(--on-surface-variant);">${msg}</p>`;
+
+      // Also update SVG dynamically to show live Guru-Chandra test
+      const customPreset = {
+        title: yogaLabel,
+        badge: diff === 1 || diff === 4 || diff === 7 || diff === 10 ? `शुभ केंद्र संबंध` : (diff === 6 || diff === 8 ? `मिश्रित संबंध` : `तटस्थ संबंध`),
+        badgeClass: badgeCls,
+        lagnaLabel: `परस्पर भाव-दूरी परीक्षण (चंद्र: भाव ${ch}, गुरु: भाव ${gu})`,
+        rule: `चंद्रमा से गुरु की गिनती: ${diff}वाँ स्थान`,
+        desc: msg,
+        caution: `केवल दो ग्रहों की दूरी से संपूर्ण कुंडली का निर्णय न करें; लग्न, भावाधिपत्य, दृष्टि और दशा का समन्वय देखें।`,
+        activeHouses: ch === gu ? [ch] : [ch, gu],
+        connections: ch === gu ? [] : [[ch, gu]],
+        planets: {}
+      };
+      if (ch === gu) {
+        customPreset.planets[ch] = [{ name: `चंद्र + गुरु`, cls: `kundali-planet-benefic` }];
+      } else {
+        customPreset.planets[ch] = [{ name: `चंद्र`, cls: `kundali-planet-sky` }];
+        customPreset.planets[gu] = [{ name: `गुरु`, cls: `kundali-planet-benefic` }];
+      }
+      activePresetObj = customPreset;
+      selectedHouseId = gu;
+      renderKundaliSVG(customPreset);
+      inspectHouse(gu);
+    }
+
+    // 4. Phaladesh Strength & Dasha-Gochara Evaluator
+    function updatePhaladeshSim() {
+      const rashi = document.getElementById('sim-rashi');
+      const aspect = document.getElementById('sim-aspect');
+      const bala = document.getElementById('sim-bala');
+      const dasha = document.getElementById('sim-dasha');
+      const badge = document.getElementById('sim-status-badge');
+      const headline = document.getElementById('sim-headline');
+      const scoreLbl = document.getElementById('sim-score-label');
+      const bar = document.getElementById('sim-meter-bar');
+      const exp = document.getElementById('sim-explanation');
+
+      if (!rashi || !aspect || !bala || !dasha || !badge || !headline || !scoreLbl || !bar || !exp) return;
+
+      const rScore = rashi.value === 'strong' ? 30 : (rashi.value === 'medium' ? 18 : 6);
+      const aScore = aspect.value === 'benefic' ? 25 : (aspect.value === 'mixed' ? 15 : 4);
+      const bScore = bala.value === 'high' ? 20 : (bala.value === 'moderate' ? 12 : 4);
+      const dScore = dasha.value === 'active' ? 25 : (dasha.value === 'partial' ? 14 : 3);
+      const total = rScore + aScore + bScore + dScore;
+
+      bar.style.width = `${total}%`;
+
+      if (dasha.value === 'dormant') {
+        badge.textContent = `सुप्त अवस्था (दशा प्रतीक्षित)`;
+        badge.className = `badge badge-brass`;
+        bar.style.backgroundColor = `var(--primary)`;
+        headline.textContent = `कुंडली में योग विद्यमान है, पर फल अभी प्रकट नहीं`;
+        scoreLbl.textContent = `सक्रियता: सीमित (दशा अनुपस्थित)`;
+        exp.textContent = `अध्याय ७ के अनुसार जन्मकुंडली में योग केवल संभावना के रूप में रहता है। जब तक निर्माणकर्ता ग्रह की महादशा-अंतरदशा और अनुकूल गोचर नहीं आते, तब तक उसका पूर्ण फल प्रकट नहीं होता।`;
+      } else if (total >= 80) {
+        badge.textContent = `सशक्त एवं सक्रिय फल`;
+        badge.className = `badge badge-mint`;
+        bar.style.backgroundColor = `var(--data-3)`;
+        headline.textContent = `प्रबल शास्त्रीय समर्थन एवं समयबद्ध फल-प्राप्ति`;
+        scoreLbl.textContent = `समन्वित बल: उत्तम`;
+        exp.textContent = `राशि बल (स्व/उच्च), शुभ दृष्टि, पर्याप्त षड्बल तथा अनुकूल दशा-गोचर सभी एक साथ सहायक हैं। ऐसी स्थिति में संबंधित योग (जैसे राजयोग, धन योग या गजकेसरी) के सकारात्मक फल स्पष्ट रूप से उभर सकते हैं।`;
+      } else if (total >= 50) {
+        badge.textContent = `मध्यम / मिश्रित फल`;
+        badge.className = `badge badge-brass`;
+        bar.style.backgroundColor = `var(--primary)`;
+        headline.textContent = `अंशतः फल-प्राप्ति या परिश्रम के बाद परिणाम`;
+        scoreLbl.textContent = `समन्वित बल: मध्यम`;
+        exp.textContent = `योग बना हुआ है, परंतु किसी एक स्तंभ (जैसे राशि बल या पाप दृष्टि) में कमी होने से फल विलंब से अथवा आंशिक रूप से मिल सकता है। संपूर्ण कुंडली के अन्य भावों का मिलान आवश्यक है।`;
+      } else {
+        badge.textContent = `निष्प्रभावी / अवरुद्ध योग`;
+        badge.className = `badge badge-coral`;
+        bar.style.backgroundColor = `var(--data-4)`;
+        headline.textContent = `केवल योग का नाम पर्याप्त नहीं—बल अत्यंत न्यून`;
+        scoreLbl.textContent = `समन्वित बल: कमजोर`;
+        exp.textContent = `नीच/शत्रु राशि, तीव्र पाप प्रभाव और बलहीन अवस्था के कारण योग अपनी पूर्ण शुभ क्षमता प्रकट करने में असमर्थ हो जाता है। यही कारण है कि दो कुंडलियों में एक ही नाम के योग भिन्न फल देते हैं।`;
+      }
+    }
+
+    // 5. Scroll Reveal Observer
+    function initScrollReveals() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) return;
+
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove('reveal-pending');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      items.forEach(function(el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.95) {
+          el.classList.add('reveal-pending');
+        }
+        observer.observe(el);
+      });
+    }
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', function() {
+      selectPlanet('surya');
+      loadKundaliPreset('gajakesari');
+      evaluateGuruChandraRelation();
+      // Re-apply initial Dhana/Gajakesari visual cleanly after reading selector state
+      loadKundaliPreset('gajakesari');
+      updatePhaladeshSim();
+      initScrollReveals();
+    });
+  </script>
+</body>
+</html>
